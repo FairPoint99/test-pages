@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr-CA">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AtelierPlans · Atelier de plans</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="header">
+ <a class="brand" href="/" aria-label="AtelierPlans, accueil"><img src="/assets/logo-labo.svg" alt="AtelierPlans"><span>ATELIER DE PLANS</span></a>
+ <div class="header-context"><div class="eyebrow">ESPACE DE TRAVAIL</div><h1 id="mode-title">Implantation</h1><p id="mode-description"></p></div>
+ <nav class="modes" aria-label="Mode de travail"><button data-mode="decompte">Décompte</button><button data-mode="implantation">Implantation</button></nav>
+ <div class="header-right"><span class="demo-badge"><i></i> Démonstration</span><button class="logout" id="logout">Déconnexion <span data-icon="logout"></span></button></div>
+</header>
+<main id="app">
+ <div class="intro"><div class="intro-right"><span class="local-indicator"><i></i> Espace de démonstration</span><button class="text-button" id="scenarios">Explorer les états <span data-icon="sliders"></span></button></div></div>
+ <div class="workspace" id="workspace">
+  <div class="tabs-row"><div id="tabs" class="tabs" role="tablist" aria-label="Plans ouverts"></div><button id="add-tab" class="add-tab" aria-label="Ouvrir un nouveau plan" title="Ouvrir un nouveau plan"><span data-icon="plus"></span></button></div>
+  <div class="work-area">
+   <section class="plan-panel" role="tabpanel" id="plan-panel" aria-label="Plan sélectionné">
+    <div class="plan-topline"><div><span class="file-icon" data-icon="file"></span><span id="plan-mode" class="plan-mode"></span><span aria-hidden="true">/</span><strong id="plan-name"></strong><span class="separator">/</span><span id="plan-subtitle"></span></div><nav id="pdf-pages" class="pdf-pages" aria-label="Plans du PDF" hidden><span>Plans du PDF</span><button id="pdf-prev" aria-label="Plan précédent">‹</button><select id="pdf-page-select" aria-label="Page du PDF"></select><button id="pdf-next" aria-label="Plan suivant">›</button></nav><span id="state-label" class="state-label"></span></div>
+    <div class="viewport" id="viewport"><div id="frame-help" class="frame-help" hidden>Cliquez sur l’élément manqué · Zoomez pour ajuster la taille du cadre · Échap pour annuler</div><div id="plan-lock-notice" class="plan-lock-notice" hidden>Traitement en cours · Modifications temporairement verrouillées</div><div class="drawing" id="drawing"></div>
+     <div id="empty-state" class="empty-state" hidden><div class="empty-icon" data-icon="upload"></div><h2>Votre prochain plan commence ici.</h2><p>Téléversez vos plans ou explorez un exemple pour préparer votre projet.</p><button class="primary" id="empty-upload">Téléverser des plans <span data-icon="plus"></span></button><button class="text-button" id="load-example">Ouvrir un plan d’exemple</button><small>PDF · Plusieurs fichiers acceptés</small></div>
+     <div id="error-card" class="error-card" hidden><button id="close-error" class="icon-close" aria-label="Fermer le message">×</button><div class="eyebrow">TRAITEMENT INTERROMPU</div><h2 id="error-title"></h2><p id="error-text"></p><p>Signalez cette erreur à l’équipe de maintenance en envoyant un rapport.</p><button id="report" class="secondary">Envoyer un rapport <span data-icon="arrow"></span></button></div>
+     <button class="floating fullscreen" id="fullscreen" aria-label="Afficher le plan en plein écran" title="Plein écran"><span data-icon="expand"></span></button>
+     <div class="view-controls radial-controls" role="group" aria-label="Navigation et raccourcis du plan">
+      <button id="plan-rotate-left" class="plan-rotate-left" title="Tourner le plan de 90° à gauche" aria-label="Tourner le plan de 90° à gauche">↶ 90°</button><button id="plan-rotate-right" class="plan-rotate-right" title="Tourner le plan de 90° à droite" aria-label="Tourner le plan de 90° à droite">↷ 90°</button>
+      <button id="pan" class="radial-pan" aria-pressed="false" title="Déplacer le plan · Clic gauche maintenu puis glisser" aria-label="Déplacer le plan"><span data-icon="hand"></span></button>
+      <button id="zoom-out" class="radial-minus" title="Réduire · Molette vers le bas ou pincement au pavé tactile" aria-label="Réduire le plan"><span data-icon="minus"></span></button>
+      <button id="zoom-in" class="radial-plus" title="Agrandir · Molette vers le haut ou écartement au pavé tactile" aria-label="Agrandir le plan"><span data-icon="plus"></span></button>
+      <button id="history-undo" class="radial-undo" title="Annuler une modification · Ctrl + Z" aria-label="Annuler une modification"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+</svg>
+</button>
+      <button id="history-redo" class="radial-redo" title="Rétablir une modification · Ctrl + Y ou Ctrl + Maj + Z" aria-label="Rétablir une modification"><svg aria-hidden="true" focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  width="21"
+  height="21"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 14 5-5-5-5" />
+  <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" />
+</svg>
+</button>
+      <button id="shortcuts-toggle" class="radial-help" title="Afficher les gestes et raccourcis clavier" aria-label="Afficher les gestes et raccourcis clavier" aria-expanded="false" aria-controls="shortcuts-help">?</button>
+      <button id="zoom-reset" class="radial-center" title="Recentrer le plan et rétablir le zoom à 100 %">100 %</button>
+     </div>
+     <aside id="shortcuts-help" class="shortcuts-help" aria-label="Gestes et raccourcis" hidden><button id="shortcuts-close" class="icon-close" aria-label="Fermer l’aide">×</button><strong>Gestes et raccourcis</strong><dl>
+      <dt>Déplacer le plan</dt><dd>Clic gauche maintenu + glisser. La main permet aussi de glisser sur les éléments.</dd>
+      <dt>Zoomer sous le pointeur</dt><dd>Molette · Pincer/écarter au pavé tactile · Ctrl + molette</dd>
+      <dt>Annuler / Rétablir</dt><dd>Ctrl + Z / Ctrl + Y (ou Ctrl + Maj + Z)</dd>
+      <dt>Tourner un élément d’implantation</dt><dd>Sélectionner, puis A / D : rotation de 15°</dd>
+      <dt>Supprimer un élément ou une détection</dt><dd>Sélectionner, puis Suppr</dd>
+      <dt>Ajouter une détection</dt><dd>Activer Encadrer, ajuster le zoom, puis cliquer sur l’élément.</dd>
+      <dt>Quitter un outil</dt><dd>Échap</dd>
+     </dl></aside>
+     <div id="recognition-feedback" class="recognition-feedback" hidden><strong id="recognition-label"></strong><span id="recognition-count"></span><span id="recognition-current"></span><div><span><i class="identifying-dot"></i> En cours</span><span><i class="identified-dot"></i> Identifié</span><span id="review-legend"><i class="review-dot"></i> À vérifier</span></div></div>
+     <div id="element-tools" class="element-tools" hidden aria-label="Élément sélectionné"><strong id="element-name"></strong><p id="element-status"></p><label class="disposition-label" for="element-disposition">Travaux<select id="element-disposition"><option value="ajout">Ajout</option><option value="demolition">Démolition</option><option value="conserver">Conserver</option><option value="retrait">Retrait</option></select></label><div id="element-catalogue" hidden><label for="element-name-search">Catalogue interne</label><input id="element-name-search" type="search" placeholder="Rechercher un nom"><select id="element-name-choice" aria-label="Nom de l’élément"></select><button id="confirm-element-name" disabled>Confirmer le nom</button></div><div><button id="rotate-left" title="Tourner à gauche de 15° (A)" aria-label="Tourner à gauche">↶ 15°</button><button id="rotate-right" title="Tourner à droite de 15° (D)" aria-label="Tourner à droite">15° ↷</button><button id="delete-element" title="Supprimer l’élément (Suppr)" aria-label="Supprimer l’élément"><span data-icon="trash"></span></button></div><small id="element-shortcuts">Glisser pour déplacer · A / D : rotation · Suppr : supprimer</small></div>
+     <div id="zoom-hint" class="zoom-hint" role="status" hidden></div>
+     <div class="plan-caption"><span class="caption-dot"></span> Plan d’exemple · Aucune donnée client</div>
+     <aside id="catalog" class="catalog" aria-label="Catalogue de symboles" hidden><div class="catalog-heading"><div><div class="eyebrow">BIBLIOTHÈQUE</div><h2>Catalogue de symboles</h2></div><button class="icon-close" id="close-catalog" aria-label="Fermer le catalogue">×</button></div><label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Rechercher un élément" aria-label="Rechercher un symbole"></label><p class="catalog-help">Choisissez un symbole, puis cliquez sur le plan.</p><div id="catalog-items" class="catalog-items"></div><div class="catalog-footer" id="catalog-count"></div></aside>
+    </div>
+    <footer class="progress-area" id="progress-area"><div class="progress-heading"><span id="progress-title"></span><span id="progress-detail"></span></div><ol class="steps" id="steps" aria-label="Progression du traitement"></ol></footer>
+   </section>
+   <aside class="toolbar" aria-label="Commandes du plan">
+    <button id="upload" title="Téléverser des plans" aria-label="Téléverser des plans"><span data-icon="upload"></span><small>Téléverser</small></button>
+    <button id="run" class="run" title="Démarrer le traitement"><span id="run-icon" data-icon="play"></span><small id="run-label">Démarrer</small></button>
+    <div class="tool-divider"></div>
+    <button id="save" title="Sauvegarder une nouvelle version de l’implantation" aria-label="Sauvegarder une nouvelle version"><span data-icon="save"></span><small>Sauvegarder</small></button>
+    <button id="download" title="Préparer le takeoff et les téléchargements" aria-label="Préparer le takeoff et les téléchargements"><span data-icon="download"></span><small>Télécharger</small></button>
+    <div class="tool-divider"></div>
+    <button id="frame-element" title="Encadrer un élément manqué" aria-label="Encadrer un élément manqué" aria-pressed="false"><span data-icon="frame"></span><small>Encadrer</small></button>
+    <button id="catalog-toggle" title="Ouvrir le catalogue de symboles" aria-label="Catalogue de symboles" aria-expanded="false"><span data-icon="bookClosed"></span><small>Catalogue</small></button>
+    <button id="delete" class="delete" title="Supprimer le plan de la session" aria-label="Supprimer le plan de la session"><span data-icon="trash"></span><small>Supprimer</small></button>
+    <span class="toolbar-bottom">AtelierPlans</span>
+   </aside>
+  </div>
+ </div>
+</main>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input id="files" type="file" accept="application/pdf,.pdf" multiple hidden>
+<script src="/app.js" type="module"></script>
+</body></html>
